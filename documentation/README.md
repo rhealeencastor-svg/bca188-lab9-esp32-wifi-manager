@@ -1,22 +1,21 @@
-# Lab 9 Documentation
+# Lab 9 test records
 
-These are my screenshots, ESP32 setup photo, and recordings for Lab 9.
+I used the phone portal to configure the ESP32 and checked each connection in Serial Monitor.
 
-| File | What it shows |
-|---|---|
-| [ESP32 setup](esp32-usb-setup.jpg) | USB-powered ESP32; no external module connected. |
-| [Phone Wi-Fi list](phone-setup-network.jpg) | BCA188-ESP32-2802 available in my phone settings. |
-| [Phone portal home](phone-portal-home.jpg) | WiFiManager home page for BCA188-ESP32-2802. |
-| [Phone second-network form](phone-second-network.jpg) | PLDTHOMEFIBRThR6w selected with the password masked. |
-| [First connection recording, 13 seconds](first-network-demo.mp4) | Successful Hidden_Network connection and IP 192.168.1.80. |
-| [Settings reset recording, 22 seconds](reset-settings-demo.mp4) | Saved settings erased, ESP32 restarted, and setup portal reopened. |
-| [Library search](library-search.png) | WiFiManager by tzapu before installation. |
-| [Library installed](library-installed.png) | WiFiManager 2.0.17 installed successfully. |
-| [Portal startup](portal-startup.png) | BCA188-ESP32-2802 at 192.168.4.1. Older SPI output is visible above the reset. |
-| [First network](network-hidden.png) | Hidden_Network; IP 192.168.1.80; RSSI -69 dBm. |
-| [Settings reset](settings-reset.png) | SETTINGS ERASED, software reset, and setup portal reopening. |
-| [Second network](network-pldt.png) | PLDTHOMEFIBRThR6w; IP 192.168.1.80; RSSI -64 dBm. |
-| [MOLE desktop error](mole-signin-error.png) | Safari sign-in connection error on October 23 at 11:56 PM. |
-| [MOLE mobile loading](mole-mobile-loading.png) | Dashboard loading indicators at 23:58. |
+## Recordings
 
-The phone form shows the selected network; the Serial Monitor screenshots show the successful connections. The 180-second timeout is configured in my sketch.
+- [First connection, 13 seconds](first-network-demo.mp4) shows the ESP32 joining the first network and receiving an IP address.
+- [Settings reset, 22 seconds](reset-settings-demo.mp4) shows the ESP32 clearing saved settings, restarting and reopening the portal.
+
+## Setup and results
+
+| Step | Evidence | Observation |
+| --- | --- | --- |
+| Connect the board | [ESP32 setup](esp32-usb-setup.jpg) | The ESP32 draws power over USB. No external modules are attached. |
+| Install the library | [Search](library-search.png) · [Installation](library-installed.png) | Arduino IDE shows WiFiManager 2.0.17 by tzapu. |
+| Open the portal | [Serial output](portal-startup.png) · [Phone Wi-Fi list](phone-setup-network.jpg) · [Portal home](phone-portal-home.jpg) | The ESP32 starts a setup network and serves the portal at `192.168.4.1`. |
+| Join the first network | [Serial output](network-hidden.png) | Signal strength measured −69 dBm. |
+| Clear settings | [Reset log](settings-reset.png) | Serial Monitor shows `SETTINGS ERASED` before the board restarts. |
+| Join the second network | [Phone form](phone-second-network.jpg) · [Serial output](network-pldt.png) | Signal strength measured −64 dBm. |
+
+Both networks assigned the same local IP address. I verified the switch by comparing the network names in Serial Monitor.
